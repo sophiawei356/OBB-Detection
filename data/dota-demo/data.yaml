@@ -1,0 +1,9 @@
+train: train/images
+val: valid/images
+test: test/images
+names:
+  0: harbor
+  1: large-vehicle
+  2: plane
+  3: ship
+  4: small-vehicle

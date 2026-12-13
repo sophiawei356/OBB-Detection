@@ -13,6 +13,10 @@ python -m pip install -e .
 obb --help
 ```
 
+## Dataset
+
+The repository includes [DOTA Demo v1](data/dota-demo/README.md) with 40 training, 12 validation and 6 test images. A clone includes all images and labels. No Roboflow account or dataset download is required.
+
 ## Quick start
 
 Inspect the DOTA Demo dataset, then train and evaluate one model for a single epoch.
@@ -29,8 +33,8 @@ Run `obb run` to inspect the dataset, train all three models and evaluate them o
 
 | Option | Default | Purpose |
 | --- | --- | --- |
-| `--data` | `HW1/DOTA-Demo-1` | Dataset directory containing `data.yaml` |
-| `--weights` | `HW1` | Pretrained weights directory |
+| `--data` | `data/dota-demo` | Dataset directory containing `data.yaml` |
+| `--weights` | `.` | Pretrained weights directory |
 | `--output` | `runs/obb` | Training runs and evaluation reports |
 | `--checkpoints` | Same as `--output` | Model directories used by `evaluate` |
 | `--models` | All three | One or more of `yolo11n-obb`, `yolo8n-obb`, `yolo8m-obb` |
@@ -38,7 +42,7 @@ Run `obb run` to inspect the dataset, train all three models and evaluate them o
 | `--batch` | 8 | Images per batch |
 | `--imgsz` | 640 | Input image size in pixels |
 
-Ultralytics downloads missing pretrained weights. Trained checkpoints are excluded from Git. To evaluate local checkpoints without training, run `obb evaluate --checkpoints HW1/obb_model_results`. Each model directory must contain `weights/best.pt`.
+Ultralytics downloads missing pretrained weights. Trained checkpoints are excluded from Git. To evaluate existing checkpoints, pass their parent directory with `obb evaluate --checkpoints PATH`. Each model directory must contain `weights/best.pt`.
 
 ## Results
 

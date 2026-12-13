@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "obb-detection"
+version = "0.1.0"
+description = "Train and compare oriented YOLO detectors on DOTA Demo"
+requires-python = ">=3.10"
+dependencies = [
+    "matplotlib>=3.4", "numpy", "opencv-python", "pandas", "PyYAML",
+    "seaborn", "torch", "ultralytics>=8.3",
+]
+
+[project.optional-dependencies]
+download = ["roboflow"]
+
+[project.scripts]
+obb = "obb_detection.cli:main"
+
+[tool.setuptools]
+packages = ["obb_detection"]
